@@ -232,7 +232,7 @@ show_model("Article 11: Union Density", r4_art11_ud)
 show_model("Article 11: ILO + ECtHR > 1", r5_art11_gt1)
 
 # ============================================================
-# 9. COUNTRY-LEVEL SUMMARY TABLE
+# 8. COUNTRY-LEVEL SUMMARY TABLE
 # ============================================================
 
 df_95 <- df_main
@@ -249,7 +249,7 @@ print(tablo, row.names = FALSE)
 print(colSums(tablo[, c("ECtHR", "ILO", "tot_tu")]))
 
 # ============================================================
-# 10. FIGURE A.3: ENFORCEMENT CREDIBILITY OVER TIME
+# 9. FIGURE A.3: ENFORCEMENT CREDIBILITY OVER TIME
 # ============================================================
 
 df <- df_main
@@ -302,7 +302,7 @@ p_a3 <- ggplot(
   theme(legend.position = "top")
 
 # ============================================================
-# 11. FIGURE A.4: MEAN ECtHR SHARE OVER TIME
+# 10. FIGURE A.4: MEAN ECtHR SHARE OVER TIME
 # ============================================================
 
 share_yearly <- df %>%
@@ -348,7 +348,7 @@ ggsave(
 )
 
 # ============================================================
-# 12. SAMPLE CONSTRUCTION AND MISSING OBSERVATIONS
+# 11. SAMPLE CONSTRUCTION AND MISSING OBSERVATIONS
 # ============================================================
 
 model_variables <- list(
