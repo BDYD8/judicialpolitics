@@ -45,20 +45,6 @@ df_act <- df_main %>%
 df_gt1 <- df_main %>%
   filter((ILO + ECtHR) > 1)
 
-# Alternative sample 1: exclude Russia entirely
-
-df_no_russia <- panel %>%
-  filter(Year >= 1995, Country != "Russia", tot_tu > 0)
-
-# Alternative sample 2: retain Russia through 2022
-
-df_russia_2022 <- panel %>%
-  filter(
-    Year >= 1995,
-    Country != "Russia" | Year <= 2022,
-    tot_tu > 0
-  )
-
 # ============================================================
 # 3. MODEL-OUTPUT FUNCTION
 # ============================================================
@@ -218,43 +204,7 @@ r5_art11_gt1 <- lm(
 )
 
 # ============================================================
-# 6. RUSSIA SENSITIVITY ANALYSES
-# ============================================================
-
-# General enforcement: exclude Russia entirely
-
-rus1_gen <- lm(
-  TU_ECtHR_Share ~ gen_CredShare_lag1 +
-    Polyarchy_lag1 + log_GDP_PC_lag1 + factor(Year),
-  data = df_no_russia
-)
-
-# General enforcement: retain Russia through 2022
-
-rus2_gen <- lm(
-  TU_ECtHR_Share ~ gen_CredShare_lag1 +
-    Polyarchy_lag1 + log_GDP_PC_lag1 + factor(Year),
-  data = df_russia_2022
-)
-
-# Article 11: exclude Russia entirely
-
-rus1_art11 <- lm(
-  TU_ECtHR_Share ~ art11_CredShare_lag1 +
-    Polyarchy_lag1 + log_GDP_PC_lag1 + factor(Year),
-  data = df_no_russia
-)
-
-# Article 11: retain Russia through 2022
-
-rus2_art11 <- lm(
-  TU_ECtHR_Share ~ art11_CredShare_lag1 +
-    Polyarchy_lag1 + log_GDP_PC_lag1 + factor(Year),
-  data = df_russia_2022
-)
-
-# ============================================================
-# 7. PRINT BASELINE MODELS
+# 6. PRINT BASELINE MODELS
 # ============================================================
 
 show_model("General (1): Baseline", m1_gen_base)
@@ -266,7 +216,7 @@ show_model("Article 11 (2): Controls", m2_art11_ctrl)
 show_model("Article 11 (3): Caseload Controls", m3_art11_lit)
 
 # ============================================================
-# 8. PRINT ROBUSTNESS MODELS
+# 7. PRINT ROBUSTNESS MODELS
 # ============================================================
 
 show_model("General: Lag 2", r1_gen_lag2)
@@ -282,17 +232,7 @@ show_model("Article 11: Union Density", r4_art11_ud)
 show_model("Article 11: ILO + ECtHR > 1", r5_art11_gt1)
 
 # ============================================================
-# 9. PRINT RUSSIA SENSITIVITY MODELS
-# ============================================================
-
-show_model("General: Exclude Russia entirely", rus1_gen)
-show_model("General: Russia through 2022", rus2_gen)
-
-show_model("Article 11: Exclude Russia entirely", rus1_art11)
-show_model("Article 11: Russia through 2022", rus2_art11)
-
-# ============================================================
-# 10. COUNTRY-LEVEL SUMMARY TABLE
+# 9. COUNTRY-LEVEL SUMMARY TABLE
 # ============================================================
 
 df_95 <- df_main
@@ -309,7 +249,7 @@ print(tablo, row.names = FALSE)
 print(colSums(tablo[, c("ECtHR", "ILO", "tot_tu")]))
 
 # ============================================================
-# 11. FIGURE A.3: ENFORCEMENT CREDIBILITY OVER TIME
+# 10. FIGURE A.3: ENFORCEMENT CREDIBILITY OVER TIME
 # ============================================================
 
 df <- df_main
@@ -362,7 +302,7 @@ p_a3 <- ggplot(
   theme(legend.position = "top")
 
 # ============================================================
-# 12. FIGURE A.4: MEAN ECtHR SHARE OVER TIME
+# 11. FIGURE A.4: MEAN ECtHR SHARE OVER TIME
 # ============================================================
 
 share_yearly <- df %>%
@@ -408,7 +348,7 @@ ggsave(
 )
 
 # ============================================================
-# 13. SAMPLE CONSTRUCTION AND MISSING OBSERVATIONS
+# 12. SAMPLE CONSTRUCTION AND MISSING OBSERVATIONS
 # ============================================================
 
 model_variables <- list(
@@ -535,7 +475,7 @@ write.csv(
 )
 
 # ============================================================
-# 14. DESCRIPTIVE STATISTICS
+# 13. DESCRIPTIVE STATISTICS
 # ============================================================
 
 descriptive_variables <- c(
